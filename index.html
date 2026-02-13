@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Baby Abie 💖</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb6d9, #ff69b4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+    position: relative;
+}
+
+.container {
+    text-align: center;
+    color: white;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 26px;
+    text-shadow: 0 0 15px hotpink;
+}
+
+.buttons {
+    margin-top: 40px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 18px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#yesBtn {
+    background: #ff4fa3;
+    color: white;
+    box-shadow: 0 0 20px #ff1493;
+}
+
+#noBtn {
+    background: white;
+    color: #ff1493;
+    border: 3px solid #ff1493;
+    position: absolute;
+    z-index: 3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🐱💐💖<br>
+    Will you be my Valentine, BABYYY ABIE KO</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💕</button>
+    </div>
+</div>
+
+<button id="noBtn">No 😢</button>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+let noClickCount = 0;
+
+// Place No button initially
+function placeNoButton() {
+    noBtn.style.left = "60%";
+    noBtn.style.top = "65%";
+}
+placeNoButton();
+
+const yesTexts = [
+    "laah suree na ikaw? :<",
+    "Really sure, like superr?",
+    "Think again babyy :<",
+    "ihhhhh",
+    "bleeeee 'di mo mapipindot 'yan ",
+    "Just press Yes already ",
+    "MWAAAA SAY YES NA PLIS "
+];
+
+// MOVE when finger gets close (better for mobile)
+function moveNoButton() {
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const padding = 20;
+
+    const maxX = window.innerWidth - btnWidth - padding;
+    const maxY = window.innerHeight - btnHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    if (noClickCount < yesTexts.length) {
+        yesBtn.innerHTML = yesTexts[noClickCount];
+        noClickCount++;
+    } else {
+        yesBtn.innerHTML = "FINE ILOVEYOUUUUSOOOMUCHHHH SAY YES NA ";
+    }
+}
+
+// Works on desktop
+noBtn.addEventListener("mouseover", moveNoButton);
+
+// Works on mobile
+noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNoButton();
+});
+
+yesBtn.addEventListener("click", function() {
+
+    document.body.innerHTML = `
+    <div style="
+        height:100vh;
+        background: linear-gradient(135deg, #ffb6d9, #ff1493);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        color:white;
+        font-family:'Comic Sans MS', cursive;
+        text-align:center;
+    ">
+        <h1 style="font-size:32px;">YAYYYYYY MWAAAA MWAAAA MWAAAA</h1>
+        <h2>ILOVEEEEYOUUUUUSOSOOOOOMUCHHHH BABYY SORRYYYYY NATAGALAN 💕</h2>
+    </div>
+    `;
+
+    confetti({
+        particleCount: 250,
+        spread: 120,
+        origin: { y: 0.6 }
+    });
+});
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.style.position = "absolute";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0px";
+    heart.style.fontSize = (20 + Math.random() * 20) + "px";
+    heart.style.animation = "floatUp 4s linear";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+}
+
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-800px); opacity: 0; }
+}
+`;
+document.head.appendChild(style);
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
